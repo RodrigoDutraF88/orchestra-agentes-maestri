@@ -4,7 +4,7 @@ Legenda: `[ ]` aberta · `[~]` em andamento · `[x]` concluída — anote o pape
 
 ## Features
 - [ ] T1 — Prioridade nas tarefas (`add "x" --priority high|medium|low`), exibida no `list`
-- [ ] T2 — Comando `remove <id>`
+- [~] T2 — Comando `remove <id>` (Dev — Forja)
 - [ ] T3 — Filtro `list --pending` / `list --done`
 - [ ] T4 — Data de criação (`createdAt`) em cada tarefa, exibida no `list`
 - [ ] T5 — Comando `edit <id> "novo título"`

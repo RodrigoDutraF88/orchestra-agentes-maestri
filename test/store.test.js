@@ -29,3 +29,20 @@ test('complete com id inexistente lança erro', () => {
   const store = new TaskStore(tempDb());
   assert.throws(() => store.complete(99), /não encontrada/);
 });
+
+test('remove exclui tarefa existente e persiste', () => {
+  const db = tempDb();
+  const store = new TaskStore(db);
+  const t1 = store.add('primeira');
+  const t2 = store.add('segunda');
+
+  const removed = store.remove(t1.id);
+  assert.deepEqual(removed, t1);
+  assert.deepEqual(store.list(), [t2]);
+  assert.deepEqual(new TaskStore(db).list(), [t2]);
+});
+
+test('remove com id inexistente lança erro', () => {
+  const store = new TaskStore(tempDb());
+  assert.throws(() => store.remove(99), /Tarefa 99 não encontrada/);
+});
