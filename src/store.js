@@ -32,4 +32,12 @@ export class TaskStore {
     this.save();
     return task;
   }
+
+  remove(id) {
+    const index = this.tasks.findIndex((t) => t.id === id);
+    if (index === -1) throw new Error(`Tarefa ${id} não encontrada`);
+    const [removed] = this.tasks.splice(index, 1);
+    this.save();
+    return removed;
+  }
 }

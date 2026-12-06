@@ -17,8 +17,11 @@ try {
     case 'done':
       console.log(format(store.complete(Number(args[0]))));
       break;
+    case 'remove':
+      console.log(format(store.remove(Number(args[0]))));
+      break;
     default:
-      console.log('Uso: cli.js <add "título" | list | done <id>>');
+      console.log('Uso: cli.js <add "título" | list | done <id> | remove <id>>');
       process.exitCode = cmd ? 1 : 0;
   }
 } catch (err) {
