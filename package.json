@@ -1,0 +1,12 @@
+{
+  "name": "orchestra-agentes-maestri",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sandbox para testar workflow de desenvolvimento multiagêntico com Maestri",
+  "type": "module",
+  "bin": { "oam": "src/cli.js" },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "engines": { "node": ">=20" }
+}

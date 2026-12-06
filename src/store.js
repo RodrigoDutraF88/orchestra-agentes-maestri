@@ -1,0 +1,35 @@
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+
+export class TaskStore {
+  constructor(path = process.env.ORCHESTRA_DB ?? 'tasks.json') {
+    this.path = path;
+    this.tasks = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : [];
+  }
+
+  save() {
+    writeFileSync(this.path, JSON.stringify(this.tasks, null, 2));
+  }
+
+  nextId() {
+    return this.tasks.reduce((max, t) => Math.max(max, t.id), 0) + 1;
+  }
+
+  add(title) {
+    const task = { id: this.nextId(), title, done: false };
+    this.tasks.push(task);
+    this.save();
+    return task;
+  }
+
+  list() {
+    return [...this.tasks];
+  }
+
+  complete(id) {
+    const task = this.tasks.find((t) => t.id === id);
+    if (!task) throw new Error(`Tarefa ${id} não encontrada`);
+    task.done = true;
+    this.save();
+    return task;
+  }
+}
