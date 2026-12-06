@@ -4,13 +4,13 @@ Legenda: `[ ]` aberta · `[~]` em andamento · `[x]` concluída — anote o pape
 
 ## Features
 - [ ] T1 — Prioridade nas tarefas (`add "x" --priority high|medium|low`), exibida no `list`
-- [~] T2 — Comando `remove <id>` (Dev — Forja)
+- [x] T2 — Comando `remove <id>` (Dev — Forja)
 - [ ] T3 — Filtro `list --pending` / `list --done`
 - [ ] T4 — Data de criação (`createdAt`) em cada tarefa, exibida no `list`
 - [ ] T5 — Comando `edit <id> "novo título"`
 
 ## Qualidade
-- [~] T6 — Testes para o CLI (`src/cli.js`) usando `child_process` e um `ORCHESTRA_DB` temporário (Tester — Sonda)
+- [x] T6 — Testes para o CLI (`src/cli.js`) usando `child_process` e um `ORCHESTRA_DB` temporário (Tester — Sonda)
 - [ ] T7 — Validar título vazio em `add` (erro amigável + exit code 1)
 
 ## Docs
