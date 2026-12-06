@@ -46,3 +46,10 @@ test('remove com id inexistente lança erro', () => {
   const store = new TaskStore(tempDb());
   assert.throws(() => store.remove(99), /Tarefa 99 não encontrada/);
 });
+
+test('add com título vazio ou apenas espaços lança erro', () => {
+  const store = new TaskStore(tempDb());
+  assert.throws(() => store.add(''), /Título não pode ser vazio/);
+  assert.throws(() => store.add('   '), /Título não pode ser vazio/);
+  assert.throws(() => store.add(), /Título não pode ser vazio/);
+});
