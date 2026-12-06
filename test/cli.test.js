@@ -84,3 +84,34 @@ test('sem comando exibe uso e sai com 0', () => {
   assert.equal(res.status, 0);
   assert.match(res.stdout, /^Uso:/);
 });
+
+test('list --pending exibe apenas tarefas pendentes', () => {
+  const db = tempDb();
+  run(['add', 'Pendente'], db);
+  run(['add', 'Concluída'], db);
+  run(['done', '2'], db);
+
+  const res = run(['list', '--pending'], db);
+  assert.equal(res.status, 0);
+  assert.match(res.stdout, /1\s+\[ \]\s+Pendente/);
+  assert.doesNotMatch(res.stdout, /Concluída/);
+});
+
+test('list --done exibe apenas tarefas concluídas', () => {
+  const db = tempDb();
+  run(['add', 'Pendente'], db);
+  run(['add', 'Concluída'], db);
+  run(['done', '2'], db);
+
+  const res = run(['list', '--done'], db);
+  assert.equal(res.status, 0);
+  assert.match(res.stdout, /2\s+\[x\]\s+Concluída/);
+  assert.doesNotMatch(res.stdout, /Pendente/);
+});
+
+test('list com --pending e --done juntos retorna erro e sai com 1', () => {
+  const db = tempDb();
+  const res = run(['list', '--pending', '--done'], db);
+  assert.equal(res.status, 1);
+  assert.match(res.stderr, /^Erro:/);
+});
