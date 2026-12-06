@@ -15,6 +15,9 @@ export class TaskStore {
   }
 
   add(title) {
+    if (typeof title !== 'string' || title.trim() === '') {
+      throw new Error('Título não pode ser vazio');
+    }
     const task = { id: this.nextId(), title, done: false };
     this.tasks.push(task);
     this.save();
